@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotización | FrioCarS</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/Logo/logo.png" alt="FrioCarS Logo">
+            <h2>FrioCarS</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="./dashboard.html">🏠 Inicio</a>
+            <a href="./servicios.html">🛠 Servicios</a>
+            <a href="./repuestos.html">⚙ Repuestos</a>
+            <a href="#" class="active">💬 Cotización</a>
+            <a href="./carrito.html">🛒 Carrito</a>
+            <a href="./perfil.html">👤 Mi Perfil</a>
+            <a href="../index.html" class="logout">⏻ Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="main-header">
+            <h1>Solicitud de Cotización</h1>
+            <p class="sub-text">Envíanos los detalles del problema de tu aire acondicionado automotriz.</p>
+        </header>
+
+        <section class="form-section">
+
+            <form class="form-card">
+
+                <!-- Tipo de cotización -->
+                <label for="modalidad">Tipo de atención</label>
+                <select id="modalidad" name="modalidad" class="input">
+                    <option value="presencial">Presencial (en el taller)</option>
+                    <option value="virtual">Virtual (subir fotos o video)</option>
+                </select>
+
+                <!-- Datos básicos -->
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" class="input" placeholder="Ingresa tu nombre">
+
+                <label for="telefono">Número de teléfono</label>
+                <input type="tel" id="telefono" class="input" placeholder="Ej: 3001234567">
+
+                <label for="vehiculo">Modelo del vehículo</label>
+                <input type="text" id="vehiculo" class="input" placeholder="Ej: Toyota Corolla 2016">
+
+                <!-- Descripción -->
+                <label for="descripcion">Descripción del problema</label>
+                <textarea id="descripcion" class="input textarea"
+                    placeholder="Describe el daño, sonidos, olores o fallas que presenta el aire acondicionado..."></textarea>
+
+                <!-- Subir archivos -->
+                <label for="archivo">Imágenes o video (opcional)</label>
+                <input type="file" id="archivo" class="input" accept="image/*, video/*" multiple>
+
+                <!-- Botón -->
+                <button type="submit" class="btn-primary">Enviar Solicitud</button>
+
+            </form>
+
+        </section>
+
+    </main>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+
+</html>

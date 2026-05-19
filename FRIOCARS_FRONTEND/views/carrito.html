@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | FrioCarS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- NAV -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow z-50">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="../assets/img/logo.png" class="w-12" alt="">
+                <span class="font-bold text-2xl text-blue-600 ml-2">FrioCarS</span>
+            </div>
+
+            <ul class="hidden md:flex space-x-8 font-semibold">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="repuestos.html">Repuestos</a></li>
+                <li><a href="cotizacion.html">Cotizar</a></li>
+
+                <!-- CARRITO EN NAV -->
+                <li>
+                    <a href="carrito.html" class="relative">
+                        <span>Carrito</span>
+                        <span id="navCount"
+                            class="absolute -top-3 -right-4 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            0
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="pt-28"></div>
+
+    <!-- CONTENIDO -->
+    <section class="max-w-5xl mx-auto p-6">
+
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Carrito de Compras</h1>
+
+        <!-- LISTA DEL CARRITO -->
+        <div id="carritoLista" class="space-y-4">
+            <!-- Aquí se insertan los productos automáticamente -->
+        </div>
+
+        <!-- RESUMEN -->
+        <div class="mt-10 bg-white shadow p-6 rounded-xl">
+            <h2 class="text-2xl font-bold mb-4">Resumen</h2>
+
+            <p class="text-lg">Total:
+                <span id="totalCarrito" class="font-bold text-blue-600 text-xl">$0</span>
+            </p>
+
+            <div class="mt-6 flex space-x-4">
+                <button id="vaciarCarrito"
+                    class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                    Vaciar carrito
+                </button>
+
+                <button class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                    Proceder al pago
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        // ---------------------
+        // CARGAR CARRITO
+        // ---------------------
+        let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+        const carritoLista = document.getElementById("carritoLista");
+        const totalCarrito = document.getElementById("totalCarrito");
+        const navCount = document.getElementById("navCount");
+
+        function mostrarCarrito() {
+            carritoLista.innerHTML = "";
+
+            if (carrito.length === 0) {
+                carritoLista.innerHTML = `
+                    <p class="text-gray-500 text-lg">Tu carrito está vacío.</p>
+                `;
+                totalCarrito.textContent = "$0";
+                navCount.textContent = "0";
+                return;
+            }
+
+            let total = 0;
+
+            carrito.forEach((item, index) => {
+                total += item.precio;
+
+                carritoLista.innerHTML += `
+                    <div class="flex justify-between items-center bg-white p-5 rounded-xl shadow">
+
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">${item.nombre}</h3>
+                            <p class="text-gray-600">Marca: ${item.marca}</p>
+                            <p class="text-blue-600 font-semibold">$${item.precio}</p>
+                        </div>
+
+                        <button onclick="eliminarProducto(${index})"
+                            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            Eliminar
+                        </button>
+                    </div>
+                `;
+            });
+
+            totalCarrito.textContent = "$" + total;
+            navCount.textContent = carrito.length;
+        }
+
+        mostrarCarrito();
+
+
+        // ---------------------
+        // ELIMINAR PRODUCTO
+        // ---------------------
+        function eliminarProducto(i) {
+            carrito.splice(i, 1);
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+            mostrarCarrito();
+        }
+
+
+        // ---------------------
+        // VACIAR CARRITO
+        // ---------------------
+        document.getElementById("vaciarCarrito").addEventListener("click", () => {
+            carrito = [];
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+            mostrarCarrito();
+        });
+    </script>
+
+
+    <script src="../assets/js/dashboard.js"></script>
+
+</body>
+
+</html>

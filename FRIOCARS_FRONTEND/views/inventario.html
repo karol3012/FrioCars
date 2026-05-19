@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Inventario</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 p-6">
+
+<h1 class="text-2xl font-bold mb-4">Inventario</h1>
+
+<button onclick="mostrarFormulario()" 
+class="bg-blue-600 text-white px-4 py-2 rounded mb-4">
+Agregar Producto
+</button>
+
+<!-- FORMULARIO -->
+<div id="formulario" class="hidden mb-6">
+    <input id="nombre" placeholder="Nombre" class="border p-2 mb-2 block">
+    <input id="descripcion" placeholder="Descripción" class="border p-2 mb-2 block">
+    <input id="precio" placeholder="Precio" type="number" class="border p-2 mb-2 block">
+    <input id="stock" placeholder="Stock" type="number" class="border p-2 mb-2 block">
+    <input id="categoria" placeholder="Categoría" class="border p-2 mb-2 block">
+
+    <button onclick="crearProducto()" 
+    class="bg-green-600 text-white px-4 py-2 rounded">
+        Guardar
+    </button>
+</div>
+
+<!-- TABLA -->
+<table class="w-full bg-white shadow rounded">
+    <thead>
+        <tr class="bg-gray-200">
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody id="tablaProductos"></tbody>
+</table>
+
+<script src="../assets/js/productos.js"></script>
+
+</body>
+</html>

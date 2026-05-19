@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ventas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+<div class="mb-4">
+    <label class="block font-bold mb-1">Cliente</label>
+    <select id="clienteSelect" class="border p-2 w-full"></select>
+</div>
+
+<h1 class="text-2xl font-bold mb-4">Ventas</h1>
+
+<h2 class="text-lg font-bold mb-2">Productos</h2>
+<div id="listaProductos" class="grid grid-cols-3 gap-4"></div>
+
+<h2 class="text-lg font-bold mt-6">Carrito</h2>
+
+<table class="w-full bg-white mt-2">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody id="carrito"></tbody>
+</table>
+
+<h3 class="mt-4 text-xl">Total: $<span id="total">0</span></h3>
+
+<button onclick="guardarVenta()" 
+class="bg-green-600 text-white px-4 py-2 mt-4">
+    Finalizar Venta
+</button>
+
+<script src="../assets/js/ventas.js"></script>
+
+</body>
+
+</html>

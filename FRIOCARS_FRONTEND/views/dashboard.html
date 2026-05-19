@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | FrioCarS</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/img/logo.png" alt="Logo FrioCarS">
+            <h2>FrioCarS</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="active">🏠 Inicio</a>
+            <a href="servicios.html">🛠 Servicios</a>
+            <a href="ventas.html">Vender</a>
+            <a href="./repuestos.html">⚙ Repuestos</a>
+            <a href="cotizacion.html">💬 Cotización</a>
+            <a href="inventario.html">Inventario</a>
+            <a href="./carrito.html">🛒 Carrito</a>
+            <a href="./perfil.html">👤 Mi Perfil</a>
+            <a href="#" onclick="logout()" class="logout">⏻ Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+
+        <!-- Header fijo -->
+        <header class="main-header">
+            <h1>Bienvenido, Usuario</h1>
+        </header>
+
+        <!-- Sección de tarjetas -->
+        <section class="cards-container">
+
+            <div class="card">
+                <div class="card-icon">🛠</div>
+                <h3>Agendar Servicio</h3>
+                <p>Programa una cita para mantenimiento, reparación o instalación.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚙</div>
+                <h3>Comprar Repuestos</h3>
+                <p>Explora nuestro catálogo de repuestos automotrices.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>Solicitar Cotización</h3>
+                <p>Envía imágenes o videos del daño y recibe un rango de precio.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <h3>Ubicación</h3>
+                <p>Conoce dónde estamos ubicados y cómo llegar fácilmente.</p>
+            </div>
+
+        </section>
+
+    </main>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+
+</html>

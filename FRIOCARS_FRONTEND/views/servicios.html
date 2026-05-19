@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios | FrioCarS</title>
+
+    <!-- Estilos globales -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/img/logo.png" alt="FrioCarS Logo">
+            <h2>FrioCarS</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="./dashboard.html">🏠 Inicio</a>
+            <a href="#" class="active">🛠 Servicios</a>
+            <a href="./repuestos.html">⚙ Repuestos</a>
+            <a href="./cotizacion.html">💬 Cotización</a>
+            <a href="./carrito.html">🛒 Carrito</a>
+            <a href="./perfil.html">👤 Mi Perfil</a>
+            <a href="../index.html" class="logout">⏻ Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- Encabezado -->
+        <header class="main-header">
+            <h1>Servicios Automotrices</h1>
+            <p class="sub-text">Selecciona el tipo de servicio que deseas solicitar.</p>
+        </header>
+
+        <!-- Contenedor de Servicios -->
+        <section class="cards-container">
+
+            <!-- Servicio Mantenimiento -->
+            <div class="card service-card">
+                <div class="card-icon">🔧</div>
+                <h3>Mantenimiento</h3>
+                <p>Revisión general del sistema de aire acondicionado, cambio de filtros y niveles.</p>
+
+                <a href="./cotizacion.html" class="btn-service">Solicitar servicio</a>
+            </div>
+
+            <!-- Servicio Reparación -->
+            <div class="card service-card">
+                <div class="card-icon">🛠</div>
+                <h3>Reparación</h3>
+                <p>Diagnóstico y reparación de fallas en compresores, condensadores y evaporadores.</p>
+
+                <a href="./cotizacion.html" class="btn-service">Solicitar reparación</a>
+            </div>
+
+            <!-- Servicio Instalación -->
+            <div class="card service-card">
+                <div class="card-icon">⚡</div>
+                <h3>Instalación</h3>
+                <p>Instalación completa de sistemas de aire acondicionado automotriz.</p>
+
+                <a href="./cotizacion.html" class="btn-service">Solicitar instalación</a>
+            </div>
+
+        </section>
+
+    </main>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+
+</html>
